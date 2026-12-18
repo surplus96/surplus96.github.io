@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI GEN | Choi TaeYoung</title>
+<meta name="claude:search" content="Portfolio page for AI film work by Choi TaeYoung, showing an automotive concept film and a fashion film in progress. Visitors watch the films, open individual shots from a four-column gallery, and drag a slider to compare a planning blockout against the finished shot. White, minimal layout with centered headings and captions inside the gallery tiles, in English and Korean.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* Layout idea: white page, one centered column; a large light page title, small centered section labels, and a four-column gallery whose captions sit inside the tiles. Single light theme by choice. */
+:root{color-scheme:light;--bg:#FFFFFF;--panel:#E2E2DF;--line:#E4E4E1;--ink:#121212;--dim:#6E6E6A;--accent:#121212;
+--body:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Helvetica Neue",Arial,sans-serif;--gut:clamp(16px,4vw,48px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2{margin:0;text-wrap:balance}
+.wrap{max-width:1326px;margin:0 auto;padding:0 var(--gut)}
+.mono{font-size:13px;font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)}
+.frame{position:relative;aspect-ratio:16/9;background:var(--panel);overflow:hidden}
+.frame>img,.frame>video,.layer>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(0,0,0,.028) 14px 15px)}
+.ph b{font-weight:600;font-size:13px;letter-spacing:.02em}
+.ph span{font-size:12px;color:var(--dim)}
+.sec-head{text-align:center;margin-bottom:clamp(24px,3.4vw,44px)}
+.sec-head h2{font-size:17px;font-weight:700;line-height:1.4}
+.sec-head p{margin:10px 0 0;font-size:13px;color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px)}
+.top .wrap{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:8px 24px;min-height:76px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.name{font-size:clamp(20px,2.4vw,28px);font-weight:800;letter-spacing:-.035em;text-decoration:none;line-height:1}
+.nav{display:flex;align-items:center;gap:clamp(18px,4vw,56px);font-size:14px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.lang{display:flex;gap:10px}
+.lang button{color:var(--dim);padding:4px 0}
+.lang button[aria-pressed="true"]{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#hero">AI GEN</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#projects" data-i18n="nav.back">Portfolio</a>
+      <a href="#work-mgc" data-i18n="nav.work">Work</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<style>
+#hero{padding:clamp(20px,3.5vw,48px) 0 0;text-align:center}
+#hero h1{font-size:clamp(34px,6.4vw,92px);font-weight:400;line-height:1.08;letter-spacing:-.025em}
+#hero h1{margin-bottom:clamp(32px,5.5vw,80px)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.hs-ctl{display:flex;align-items:center;gap:12px}
+.hs-ctl button{width:36px;height:36px;border:1px solid var(--ink);display:grid;place-items:center;font-size:15px}
+.hs-ctl button:hover{background:var(--ink);color:var(--bg)}
+.hero-cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;text-align:left}
+</style>
+<section id="hero">
+  <div class="wrap">
+    <h1 data-i18n="hero.h1">AI Content Creator</h1>
+    <div id="hero-frame"></div>
+    <div class="hero-cap">
+      <span class="mono"><strong id="hs-title">MAGMA GT CONCEPT</strong> <span class="dim" id="hs-year">2026</span></span>
+      <span class="hs-ctl">
+        <button type="button" id="hs-prev" aria-label="Previous film">←</button>
+        <span class="mono dim" id="hs-count">01 / 02</span>
+        <button type="button" id="hs-next" aria-label="Next film">→</button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+#compare{padding:clamp(64px,10vw,140px) 0 0}
+.compare{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;--p:50%}
+.layer{position:absolute;inset:0;background:var(--panel)}
+.l-blockout{clip-path:inset(0 calc(100% - var(--p)) 0 0);background:#CFCFCB}
+.side{position:absolute;top:12px;z-index:3;padding:4px 9px;background:rgba(18,18,18,.78);color:#fff;font-size:12px;font-weight:500;pointer-events:none}
+.s-b{left:12px}.s-f{right:12px}
+.compare .ph{justify-content:flex-end;padding-bottom:18px}
+.compare .l-blockout .ph b,.compare .l-blockout .ph span{visibility:hidden}
+.handle{position:absolute;z-index:4;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(18,18,18,.25)}
+.handle::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:#121212;box-shadow:0 1px 8px rgba(0,0,0,.28);font-weight:700;font-size:15px;letter-spacing:2px}
+.c-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:10px}
+.c-bar button{text-decoration:underline;text-underline-offset:4px}
+</style>
+<section id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="compare.title">Blockout → Final</h2>
+      <p data-i18n="compare.hint">Drag</p>
+    </div>
+    <div id="compare-main"></div>
+    <div class="c-bar mono dim">
+      <span id="compare-cap">KF-L2-H2</span>
+      <button type="button" id="compare-toggle" data-i18n="compare.pause">Pause</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{padding:clamp(72px,11vw,160px) 0 0}
+.w-meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center}
+.tag{padding:2px 9px;border:1px solid var(--ink);font-size:12px}
+.half{max-width:50%}
+.sub{text-align:center;font-size:13px;font-weight:700;padding:clamp(36px,5vw,64px) 0 clamp(16px,2vw,24px)}
+.sub span+span{font-weight:400;color:var(--dim);margin-left:8px}
+.more{margin-top:clamp(20px,3vw,36px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.more[open]{border-bottom:0}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;padding:16px;font-size:13px;font-weight:700}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover{background:#F6F6F4}
+.pm::before{content:"+";font-weight:400;font-size:17px;line-height:1}
+.more[open] .pm::before{content:"−"}
+.when-open,.more[open] .when-closed{display:none}
+.more[open] .when-open{display:inline}
+.more .sub:first-of-type{padding-top:clamp(16px,2.4vw,28px)}
+.cuts,.stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cut{display:block;min-width:0}
+.cut .frame>img,.cut .frame>video{transition:transform .5s ease}
+.cut:hover .frame>img,.cut:hover .frame>video{transform:scale(1.03)}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:1px;padding:36px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;text-align:left;pointer-events:none}
+.cap-title{font-size:15px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.cap-sub{font-size:12px;opacity:.9;font-variant-numeric:tabular-nums}
+.cut .ph b,.stills .ph b{display:none}
+.cut .ph,.stills .ph{justify-content:flex-start;padding-top:14px}
+.stills{margin-top:12px}
+.stills .frame{aspect-ratio:2/3}
+.spec{margin:14px 0 0;color:var(--dim);font-size:13px;text-align:center}
+@media (max-width:820px){.cuts,.stills{grid-template-columns:repeat(2,minmax(0,1fr))}.half{max-width:none}}
+</style>
+<section id="work-mgc" class="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>MAGMA GT CONCEPT</h2>
+      <p class="w-meta mono"><span class="tag" data-i18n="tag.spec">Spec work</span><span>2026</span><span>53s · 1080p · 16:9 · 10 cuts</span></p>
+    </div>
+    <div class="frame" id="film-mgc"></div>
+    <p class="spec" data-i18n="spec.notice">Independent concept film. Not affiliated with Genesis.</p>
+    <details class="more">
+      <summary><span class="when-closed" data-i18n="more.show">View details</span><span class="when-open" data-i18n="more.hide">Hide details</span><span class="pm" aria-hidden="true"></span></summary>
+      <div class="sub"><span data-i18n="cuts.label">Shots</span><span>10</span></div>
+      <div class="cuts" data-work="MGC"></div>
+    </details>
+  </div>
+</section>
+
+<section id="work-kf" class="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>K-HERITAGE</h2>
+      <p class="w-meta mono"><span>2026</span><span>24s · 1080p · 16:9 · 6 cuts</span></p>
+    </div>
+    <div class="frame" id="film-kf"></div>
+    <details class="more">
+      <summary><span class="when-closed" data-i18n="more.show">View details</span><span class="when-open" data-i18n="more.hide">Hide details</span><span class="pm" aria-hidden="true"></span></summary>
+      <div class="sub"><span data-i18n="cuts.label">Shots</span><span id="kf-count">6</span></div>
+      <div class="cuts" data-work="KF"></div>
+      <div class="sub"><span data-i18n="stills.label">Sets and looks</span><span>7</span></div>
+      <div class="stills" id="kf-sets"></div>
+      <div class="stills looks" id="kf-looks"></div>
+    </details>
+  </div>
+</section>
+
+<style>
+#about{padding:clamp(80px,12vw,176px) 0 clamp(56px,8vw,104px);text-align:center}
+#about .body{margin:0 auto clamp(36px,5vw,64px);max-width:52ch;font-size:14px}
+#about .label{margin:0 0 8px;font-size:13px;color:var(--dim)}
+.mail{display:inline-block;font-size:clamp(22px,3.6vw,44px);font-weight:400;letter-spacing:-.02em;overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid var(--ink);line-height:1.25}
+.copy{display:block;margin:20px auto 0;padding:8px 16px;border:1px solid var(--ink);font-size:13px}
+.copy:hover{background:var(--ink);color:var(--bg)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+footer p{margin:0;max-width:65ch}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="about.title">About</h2></div>
+    <p class="body"><strong>Choi TaeYoung</strong><br><span data-i18n="about.body">AI Film · Direction · Edit</span></p>
+    <p class="label" data-i18n="about.contact">Contact</p>
+    <a class="mail" href="mailto:xodrnfl98@gmail.com">xodrnfl98@gmail.com</a>
+    <button type="button" class="copy" id="copy-mail" data-i18n="about.copy">Copy</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="spec.notice">Independent concept film. Not affiliated with Genesis.</p>
+    <p>© 2026 Choi TaeYoung</p>
+  </div>
+</footer>
+
+<style>
+#cut-modal{--ink:#F2F2F0;--dim:#A3A3A0;--line:#4A4A48;--panel:#1C1C1D;color:var(--ink);position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.95);display:flex;align-items:center;justify-content:center;padding:var(--gut);overflow:auto}
+#cut-modal .l-blockout{background:#262628}
+#cut-modal .ph{background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.03) 14px 15px)}
+#cut-modal :focus-visible{outline-color:#fff}
+.m-box{width:min(100%,1200px);margin:auto}
+.m-top,.m-bot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0}
+.m-title{display:flex;gap:4px 14px;align-items:baseline;flex-wrap:wrap;min-width:0}
+#m-name{font-size:17px;font-weight:600}
+.m-btn{padding:8px 14px;border:1px solid var(--line);white-space:nowrap;font-size:13px}
+.m-btn:hover{border-color:var(--ink)}
+</style>
+<div id="cut-modal" role="dialog" aria-modal="true" aria-labelledby="m-name" hidden>
+  <div class="m-box">
+    <div class="m-top">
+      <div class="m-title"><span id="m-name"></span><span class="mono dim" id="m-id"></span><span class="mono dim" id="m-dur"></span></div>
+      <button type="button" class="m-btn" id="m-close" data-i18n="modal.close">Close</button>
+    </div>
+    <div id="m-stage"></div>
+    <div class="m-bot">
+      <button type="button" class="m-btn" id="m-prev" data-i18n="modal.prev">← Previous</button>
+      <span class="mono dim" id="m-count"></span>
+      <button type="button" class="m-btn" id="m-next" data-i18n="modal.next">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============ Content: edit here when footage arrives ============ */
+/* Each work's `film` is its final edit; every work with one becomes a slide in the top slider. Films marked ready:true come first. */
+const WORKS = [
+  { id:'MGC', dir:'mgc', title:'MAGMA GT CONCEPT', year:2026,
+    film:{ src:'media/mgc/film.mp4', poster:'media/mgc/film.jpg', ready:true },
+    cuts:[ // film order. Shot names are shown in English in both languages (name.ko is kept for reference only)
+      {id:'MGC-S01', name:{en:'Tunnel Ignition',  ko:'터널 점화'},   dur:7,  blockout:false},
+      {id:'MGC-B01', name:{en:'Launch',           ko:'출발'},        dur:4,  blockout:true},
+      {id:'MGC-S02', name:{en:'Tunnel Exit',      ko:'터널 탈출'},   dur:12, blockout:true},
+      {id:'MGC-B02', name:{en:'Sunrise Sweep',    ko:'일출 스윕'},   dur:4,  blockout:true},
+      {id:'MGC-S03', name:{en:'Alpine Curve',     ko:'알프스 커브'}, dur:5,  blockout:true},
+      {id:'MGC-B03', name:{en:'Side Overtake',    ko:'사이드 추월'}, dur:4,  blockout:true},
+      {id:'MGC-S04', name:{en:'Rear Chase',       ko:'리어 체이스'}, dur:5,  blockout:true},
+      {id:'MGC-S05', name:{en:'Roadside Pass-by', ko:'패스바이'},    dur:4,  blockout:true},
+      {id:'MGC-S06', name:{en:'Aerial Tracking',  ko:'항공 추적'},   dur:7,  blockout:false},
+      {id:'MGC-S07', name:{en:'Ending Hero',      ko:'엔딩 히어로'}, dur:6,  blockout:true} ] },
+  { id:'KF', dir:'kf', title:'K-HERITAGE', year:2026,
+    film:{ src:'media/kf/film.mp4', poster:'media/kf/film.jpg', ready:true },
+    cuts:[ // film order
+      {id:'KF-OP-H1', name:{en:'Opening Silhouettes'}, dur:5, blockout:true},
+      {id:'KF-L1-H1', name:{en:'Tilt Up'},             dur:5, blockout:true},
+      {id:'KF-L2-H1', name:{en:'Front Walk'},          dur:5, blockout:true},
+      {id:'KF-L3-H1', name:{en:'Standing Push-in'},    dur:5, blockout:true},
+      {id:'KF-L1-H2', name:{en:'Profile'},             dur:5, blockout:true},
+      {id:'KF-L2-H2', name:{en:'Ring Seat'},           dur:8, blockout:true} ],
+    sets:[ {id:'SET-B', src:'media/kf/set-b.jpg'}, {id:'SET-C', src:'media/kf/set-c.jpg'},
+           {id:'SET-D', src:'media/kf/set-d.jpg'}, {id:'SET-E', src:'media/kf/set-e.jpg'} ],
+    looks:[ {id:'LOOK 01', src:'media/kf/look-01.jpg'}, {id:'LOOK 02', src:'media/kf/look-02.jpg'},
+            {id:'LOOK 03', src:'media/kf/look-03.jpg'} ] } ];
+
+/* Slider under the hero. While footage is pending it plays two test clips; set test:false to use the real shot. */
+const COMPARE_MAIN = { cut:'KF-L2-H2', test:false,
+  testFinal:'media/test-final.mp4', testBlockout:'media/test-blockout.mp4' };
+
+const I18N = {
+  en:{ 'nav.back':'Portfolio','nav.work':'Work','nav.about':'About',
+    'hero.h1':'AI Content Creator',
+    'hero.cta':'View work',
+    'compare.title':'Blockout → Final',
+    'compare.hint':'Drag','compare.pause':'Pause','compare.play':'Play',
+    'compare.test':'Test pattern',
+    'tag.spec':'Spec work','tag.wip':'In progress',
+    'cuts.label':'Shots','stills.label':'Sets and looks','more.show':'View details','more.hide':'Hide details',
+    'pending':'Pending','pending.img':'Pending',
+    'spec.notice':'Independent concept film. Not affiliated with Genesis.',
+    'about.title':'About',
+    'about.body':'AI Film · Direction · Edit',
+    'about.contact':'Contact','about.copy':'Copy','about.copied':'Copied',
+    'modal.close':'Close','modal.prev':'← Previous','modal.next':'Next →','slider':'Blockout and final split' },
+  ko:{ 'nav.back':'포트폴리오','nav.work':'작업','nav.about':'소개',
+    'hero.h1':'AI Content Creator',
+    'hero.cta':'작업 보기',
+    'compare.title':'Blockout → Final',
+    'compare.hint':'드래그','compare.pause':'일시정지','compare.play':'재생',
+    'compare.test':'시험 영상',
+    'tag.spec':'스펙 작업','tag.wip':'제작 중',
+    'cuts.label':'컷','stills.label':'세트와 룩','more.show':'세부 보기','more.hide':'접기',
+    'pending':'준비 중','pending.img':'준비 중',
+    'spec.notice':'개인 콘셉트 필름. 제네시스와 무관.',
+    'about.title':'소개',
+    'about.body':'AI Film · Direction · Edit',
+    'about.contact':'문의','about.copy':'복사','about.copied':'복사됨',
+    'modal.close':'닫기','modal.prev':'← 이전','modal.next':'다음 →','slider':'블록아웃과 최종 영상 경계' } };
+
+/* ============ Helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+let lang = 'en';
+function t(key){ return (I18N[lang] && I18N[lang][key]) ?? I18N.en[key] ?? key; }
+function cutSrc(work, cut, kind){
+  const base = 'media/' + work.dir + '/' + cut.id;
+  return kind === 'blockout' ? base + '-blockout.mp4' : kind === 'poster' ? base + '.jpg' : base + '.mp4';
+}
+function findCut(cutId){
+  for (const w of WORKS){ const i = w.cuts.findIndex(c => c.id === cutId); if (i >= 0) return { work:w, cut:w.cuts[i], index:i }; }
+  return null;
+}
+const mq = q => { try { return !!(window.matchMedia && window.matchMedia(q).matches); } catch (e) { return false; } };
+const REDUCED = mq('(prefers-reduced-motion: reduce)');
+const NO_HOVER = mq('(hover: none)');
+function safePlay(v){ if (!v) return; try { const p = v.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function safePause(v){ if (!v) return; try { v.pause(); } catch (e) {} }
+function el(tag, cls, text){ const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+function placeholder(id, key){ const p = el('div', 'ph'); p.append(el('b', '', id), el('span', '', t(key || 'pending'))); p.dataset.phKey = key || 'pending'; return p; }
+function mkVideo(src, cls, opts = {}){
+  const v = el('video', cls);
+  v.muted = !opts.sound; v.defaultMuted = !opts.sound; v.playsInline = true; v.setAttribute('playsinline', '');
+  v.loop = !!opts.loop; v.preload = opts.preload || 'metadata';
+  if (opts.controls) v.controls = true;
+  if (opts.poster) v.poster = opts.poster;
+  v.addEventListener('error', () => v.remove());
+  v.src = src; return v;
+}
+function mkImg(src, alt){
+  const i = el('img'); i.alt = alt; i.loading = 'lazy'; i.decoding = 'async';
+  i.addEventListener('error', () => i.remove()); i.src = src; return i;
+}
+function whenVisible(node, onIn, onOut, threshold){
+  if (!('IntersectionObserver' in window)) { onIn(); return () => {}; }
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? onIn() : onOut()), { threshold: threshold || 0.25 });
+  io.observe(node); return () => io.disconnect();
+}
+
+/* ============ Language ============ */
+function setLang(next){
+  lang = I18N[next] ? next : 'en';
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(n => { n.textContent = t(n.dataset.i18n); });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.querySelectorAll('.ph').forEach(p => { const s = p.querySelector('span'); if (s) s.textContent = t(p.dataset.phKey); });
+  document.querySelectorAll('[role="slider"]').forEach(h => h.setAttribute('aria-label', t('slider')));
+  try { localStorage.setItem('ctyp.lang', lang); } catch (e) {}
+  renderWorks(); syncCompareUi(); if (openState) fillModalText();
+}
+
+/* ============ Compare slider ============ */
+function initCompare(node, o){
+  node.classList.add('frame', 'compare'); node.dataset.cut = o.id; node.textContent = '';
+  const lf = el('div', 'layer l-final'), lb = el('div', 'layer l-blockout');
+  const final = mkVideo(o.final, 'v-final', { loop:true, poster:o.poster });
+  const block = mkVideo(o.blockout, 'v-blockout', {});
+  lf.append(placeholder(o.id), final); lb.append(placeholder(o.id), block);
+  const handle = el('div', 'handle'); handle.tabIndex = 0;
+  handle.setAttribute('role', 'slider'); handle.setAttribute('aria-label', t('slider'));
+  handle.setAttribute('aria-valuemin', '0'); handle.setAttribute('aria-valuemax', '100');
+  node.append(lf, lb, el('span', 'side s-b', 'Blockout'), el('span', 'side s-f', 'Final'), handle);
+  let split = 0.5, playing = false;
+  function setSplit(x){
+    split = Math.min(1, Math.max(0, Number(x) || 0));
+    node.style.setProperty('--p', (split * 100) + '%');
+    handle.setAttribute('aria-valuenow', String(Math.round(split * 100)));
+  }
+  function fromPointer(e){ const r = node.getBoundingClientRect(); if (r.width) setSplit((e.clientX - r.left) / r.width); }
+  let dragging = false;
+  node.addEventListener('pointerdown', e => { dragging = true; try { node.setPointerCapture(e.pointerId); } catch (x) {} fromPointer(e); });
+  node.addEventListener('pointermove', e => { if (dragging) fromPointer(e); });
+  const stop = () => { dragging = false; };
+  node.addEventListener('pointerup', stop); node.addEventListener('pointercancel', stop);
+  handle.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); e.stopPropagation(); setSplit(split + (e.key === 'ArrowRight' ? 0.05 : -0.05));
+  });
+  final.addEventListener('timeupdate', () => {
+    if (!block.seeking && Math.abs(block.currentTime - final.currentTime) > 0.08) { try { block.currentTime = final.currentTime; } catch (x) {} }
+    if (playing && block.paused && !block.ended) safePlay(block);
+  });
+  final.addEventListener('seeked', () => { if (playing && final.currentTime < 0.1) safePlay(block); });
+  function play(){
+    playing = true;
+    const go = () => { if (playing) { safePlay(final); safePlay(block); } };
+    // start both layers together: wait until each has data, so neither runs ahead while the other loads
+    const waiting = [final, block].filter(v => v.isConnected && v.readyState < 3 && !v.error && v.networkState !== 3);
+    if (!waiting.length || !('readyState' in final)) return go();
+    let left = waiting.length; const timer = setTimeout(go, 4000);
+    waiting.forEach(v => v.addEventListener('canplay', () => { if (--left === 0) { clearTimeout(timer); go(); } }, { once:true }));
+    waiting.forEach(v => { try { v.load(); } catch (x) {} });
+  }
+  function pause(){ playing = false; safePause(final); safePause(block); }
+  setSplit(0.5);
+  return { setSplit, play, pause, isPlaying: () => playing,
+    destroy(){ pause(); [final, block].forEach(v => { v.removeAttribute('src'); try { v.load(); } catch (x) {} }); node.textContent = ''; } };
+}
+
+let mainCompare = null, mainWanted = !REDUCED;
+function syncCompareUi(){
+  const b = $('#compare-toggle'); if (!b) return;
+  b.textContent = t(mainCompare && mainCompare.isPlaying() ? 'compare.pause' : 'compare.play');
+  const cap = $('#compare-cap');
+  cap.textContent = COMPARE_MAIN.cut + (COMPARE_MAIN.test ? ' · ' + t('compare.test') : '');
+}
+function buildMainCompare(){
+  const hit = findCut(COMPARE_MAIN.cut); if (!hit) return;
+  const node = $('#compare-main');
+  mainCompare = initCompare(node, COMPARE_MAIN.test
+    ? { id: hit.cut.id, final: COMPARE_MAIN.testFinal, blockout: COMPARE_MAIN.testBlockout }
+    : { id: hit.cut.id, final: cutSrc(hit.work, hit.cut, 'final'), blockout: cutSrc(hit.work, hit.cut, 'blockout'), poster: cutSrc(hit.work, hit.cut, 'poster') });
+  if ('IntersectionObserver' in window)
+    whenVisible(node, () => { if (mainWanted) { mainCompare.play(); syncCompareUi(); } }, () => { mainCompare.pause(); syncCompareUi(); });
+  $('#compare-toggle').addEventListener('click', () => {
+    mainWanted = !mainCompare.isPlaying(); mainWanted ? mainCompare.play() : mainCompare.pause(); syncCompareUi();
+  });
+  syncCompareUi();
+}
+
+/* ============ Hero and full film ============ */
+let hero = null;
+function heroPlay(){
+  if (!hero) return;
+  hero.track.querySelectorAll('.slide').forEach((sl, i) => { const v = sl.querySelector('video'); if (!v) return;
+    if (i === hero.index && hero.visible && !REDUCED) safePlay(v); else safePause(v); });
+}
+function heroLabel(){
+  const w = hero.films[hero.index], n = hero.films.length, two = x => String(x).padStart(2, '0');
+  $('#hs-title').textContent = w.title; $('#hs-year').textContent = String(w.year);
+  $('#hs-count').textContent = two(hero.index + 1) + ' / ' + two(n);
+}
+function goSlide(i){
+  if (!hero) return; const n = hero.films.length;
+  hero.index = ((i % n) + n) % n; heroLabel();
+  try { hero.track.scrollTo({ left: hero.track.clientWidth * hero.index, behavior: REDUCED ? 'auto' : 'smooth' }); } catch (e) {}
+  heroPlay();
+}
+function buildHero(){
+  const root = $('#hero-frame'), films = WORKS.filter(w => w.film).sort((a, b) => (b.film.ready ? 1 : 0) - (a.film.ready ? 1 : 0));
+  const track = el('div', 'slides'); track.tabIndex = 0; track.setAttribute('role', 'group'); track.setAttribute('aria-label', 'Films');
+  films.forEach((w, i) => {
+    const sl = el('div', 'slide'), fr = el('div', 'frame');
+    const v = mkVideo(w.film.src, 'v-hero', { loop:true, poster:w.film.poster, preload: i ? 'metadata' : 'auto' });
+    if (REDUCED) v.controls = true;
+    fr.append(placeholder(w.title), v); sl.append(fr); track.append(sl);
+  });
+  root.append(track);
+  hero = { films, track, index:0, visible: !('IntersectionObserver' in window) };
+  track.addEventListener('scroll', () => {
+    const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    if (i !== hero.index && i >= 0 && i < films.length) { hero.index = i; heroLabel(); heroPlay(); }
+  }, { passive:true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); goSlide(hero.index + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); goSlide(hero.index - 1); }
+  });
+  $('#hs-prev').addEventListener('click', () => goSlide(hero.index - 1));
+  $('#hs-next').addEventListener('click', () => goSlide(hero.index + 1));
+  if (films.length < 2) $('.hs-ctl').hidden = true;
+  whenVisible(root, () => { hero.visible = true; heroPlay(); }, () => { hero.visible = false; heroPlay(); });
+  heroLabel(); heroPlay();
+}
+function buildFilm(){
+  for (const w of WORKS){
+    const f = document.getElementById('film-' + w.dir); if (!f || !w.film) continue;
+    f.append(placeholder(w.id + '-FILM'), mkVideo(w.film.src, 'v-film', { sound:true, controls:true, poster:w.film.poster, preload:'metadata' }));
+  }
+}
+
+/* ============ Shot grid ============ */
+function attachPreview(cell, work, cut){
+  const frame = cell.querySelector('.frame'); let v = null;
+  const start = () => { if (REDUCED || v) return; v = mkVideo(cutSrc(work, cut, 'final'), 'v-prev', { loop:true, preload:'auto' });
+    v.addEventListener('error', () => { v = null; }); frame.insertBefore(v, frame.querySelector('.cap')); safePlay(v); };
+  const end = () => { if (!v) return; safePause(v); v.remove(); v = null; };
+  if (NO_HOVER) whenVisible(cell, start, end, 0.6);
+  else { cell.addEventListener('pointerenter', start); cell.addEventListener('pointerleave', end);
+         cell.addEventListener('focus', start); cell.addEventListener('blur', end); }
+}
+function renderWorks(){
+  for (const w of WORKS){
+    const grid = document.querySelector('.cuts[data-work="' + w.id + '"]'); if (!grid) continue;
+    const focused = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.cut : null;
+    grid.textContent = '';
+    for (const c of w.cuts){
+      const b = el('button', 'cut'); b.type = 'button'; b.dataset.cut = c.id;
+      const cap = el('div', 'cap');
+      cap.append(el('span', 'cap-title', c.name.en), el('span', 'cap-sub', c.id + ' · ' + c.dur + 's'));
+      const fr = el('div', 'frame'); fr.append(placeholder(c.id), mkImg(cutSrc(w, c, 'poster'), ''), cap);
+      b.append(fr);
+      b.addEventListener('click', () => openCut(c.id));
+      attachPreview(b, w, c); grid.append(b);
+      if (focused === c.id && !openState) b.focus();
+    }
+  }
+  const kf = WORKS.find(w => w.id === 'KF'); if (!kf) return;
+  $('#kf-count').textContent = String(kf.cuts.length);
+  for (const [sel, list] of [['#kf-sets', kf.sets], ['#kf-looks', kf.looks]]){
+    const box = $(sel); box.textContent = '';
+    for (const s of list){ const fr = el('div', 'frame'), cap = el('div', 'cap'); cap.append(el('span', 'cap-title', s.id));
+      fr.append(placeholder(s.id, 'pending.img'), mkImg(s.src, s.id), cap); box.append(fr); }
+  }
+}
+
+/* ============ Shot window ============ */
+let openState = null, opener = null, modalCompare = null;
+function fillModalText(){
+  const { work, cut, index } = openState;
+  $('#m-id').textContent = cut.id; $('#m-name').textContent = cut.name.en;
+  $('#m-dur').textContent = cut.dur + 's';
+  $('#m-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(work.cuts.length).padStart(2, '0');
+}
+function clearStage(){
+  if (modalCompare) { modalCompare.destroy(); modalCompare = null; }
+  const st = $('#m-stage'); st.querySelectorAll('video').forEach(v => { safePause(v); v.removeAttribute('src'); }); st.textContent = '';
+}
+function openCut(cutId){
+  const hit = findCut(cutId); if (!hit) return;
+  const modal = $('#cut-modal');
+  if (modal.hidden) opener = document.activeElement;
+  clearStage(); openState = hit; modal.dataset.cut = hit.cut.id; modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  const box = el('div'); $('#m-stage').append(box);
+  if (hit.cut.blockout){
+    modalCompare = initCompare(box, { id: hit.cut.id, final: cutSrc(hit.work, hit.cut, 'final'),
+      blockout: cutSrc(hit.work, hit.cut, 'blockout'), poster: cutSrc(hit.work, hit.cut, 'poster') });
+    if (!REDUCED) modalCompare.play();
+  } else {
+    box.className = 'frame';
+    const v = mkVideo(cutSrc(hit.work, hit.cut, 'final'), 'v-final', { loop:true, poster: cutSrc(hit.work, hit.cut, 'poster') });
+    if (REDUCED) v.controls = true;
+    box.append(placeholder(hit.cut.id), v); if (!REDUCED) safePlay(v);
+  }
+  fillModalText(); $('#m-close').focus();
+}
+function closeCut(){
+  const modal = $('#cut-modal'); if (modal.hidden) return;
+  clearStage(); modal.hidden = true; delete modal.dataset.cut; openState = null;
+  document.body.style.overflow = '';
+  const back = opener && opener.dataset && opener.dataset.cut
+    ? document.querySelector('.cut[data-cut="' + opener.dataset.cut + '"]') : opener;
+  if (back && back.focus) back.focus(); opener = null;
+}
+function stepCut(delta){
+  if (!openState) return;
+  const n = openState.work.cuts.length;
+  openCut(openState.work.cuts[(openState.index + delta + n) % n].id);
+}
+
+/* ============ Wiring ============ */
+document.addEventListener('keydown', e => {
+  if (!openState) return;
+  if (e.key === 'Escape') closeCut();
+  else if (e.key === 'ArrowRight') stepCut(1);
+  else if (e.key === 'ArrowLeft') stepCut(-1);
+  else if (e.key === 'Tab') { // keep focus inside the shot window
+    const f = [...$('#cut-modal').querySelectorAll('button,[tabindex="0"]')]; if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+$('#m-close').addEventListener('click', closeCut);
+$('#m-prev').addEventListener('click', () => stepCut(-1));
+$('#m-next').addEventListener('click', () => stepCut(1));
+$('#cut-modal').addEventListener('click', e => { if (e.target.id === 'cut-modal') closeCut(); });
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('#copy-mail').addEventListener('click', e => {
+  const b = e.currentTarget, done = () => { b.textContent = t('about.copied'); setTimeout(() => { b.textContent = t('about.copy'); }, 1600); };
+  try { navigator.clipboard.writeText('xodrnfl98@gmail.com').then(done, () => {}); } catch (x) {}
+});
+
+buildHero(); buildMainCompare(); buildFilm();
+let saved = 'en';
+try { saved = localStorage.getItem('ctyp.lang') || 'en'; } catch (e) {}
+setLang(saved);
+</script>
+</body>
+</html>
