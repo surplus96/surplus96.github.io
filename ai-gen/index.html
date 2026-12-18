@@ -107,7 +107,6 @@ h1,h2{margin:0;text-wrap:balance}
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="compare.title">Blockout → Final</h2>
-      <p data-i18n="compare.hint">Drag</p>
     </div>
     <div id="compare-main"></div>
     <div class="c-bar mono dim">
@@ -155,7 +154,6 @@ h1,h2{margin:0;text-wrap:balance}
       <p class="w-meta mono"><span class="tag" data-i18n="tag.spec">Spec work</span><span>2026</span><span>53s · 1080p · 16:9 · 10 cuts</span></p>
     </div>
     <div class="frame" id="film-mgc"></div>
-    <p class="spec" data-i18n="spec.notice">Independent concept film. Not affiliated with Genesis.</p>
     <details class="more">
       <summary><span class="when-closed" data-i18n="more.show">View details</span><span class="when-open" data-i18n="more.hide">Hide details</span><span class="pm" aria-hidden="true"></span></summary>
       <div class="sub"><span data-i18n="cuts.label">Shots</span><span>10</span></div>
@@ -190,7 +188,7 @@ h1,h2{margin:0;text-wrap:balance}
 .copy{display:block;margin:20px auto 0;padding:8px 16px;border:1px solid var(--ink);font-size:13px}
 .copy:hover{background:var(--ink);color:var(--bg)}
 footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:12px;color:var(--dim)}
-footer .wrap{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:flex-end;gap:8px 24px;flex-wrap:wrap}
 footer p{margin:0;max-width:65ch}
 </style>
 <section id="about">
@@ -207,7 +205,6 @@ footer p{margin:0;max-width:65ch}
 
 <footer>
   <div class="wrap">
-    <p data-i18n="spec.notice">Independent concept film. Not affiliated with Genesis.</p>
     <p>© 2026 Choi TaeYoung</p>
   </div>
 </footer>
@@ -279,12 +276,11 @@ const I18N = {
     'hero.h1':'AI Content Creator',
     'hero.cta':'View work',
     'compare.title':'Blockout → Final',
-    'compare.hint':'Drag','compare.pause':'Pause','compare.play':'Play',
+    'compare.pause':'Pause','compare.play':'Play',
     'compare.test':'Test pattern',
     'tag.spec':'Spec work','tag.wip':'In progress',
     'cuts.label':'Shots','stills.label':'Sets and looks','more.show':'View details','more.hide':'Hide details',
     'pending':'Pending','pending.img':'Pending',
-    'spec.notice':'Independent concept film. Not affiliated with Genesis.',
     'about.title':'About',
     'about.body':'AI Film · Direction · Edit',
     'about.contact':'Contact','about.copy':'Copy','about.copied':'Copied',
@@ -293,12 +289,11 @@ const I18N = {
     'hero.h1':'AI Content Creator',
     'hero.cta':'작업 보기',
     'compare.title':'Blockout → Final',
-    'compare.hint':'드래그','compare.pause':'일시정지','compare.play':'재생',
+    'compare.pause':'일시정지','compare.play':'재생',
     'compare.test':'시험 영상',
     'tag.spec':'스펙 작업','tag.wip':'제작 중',
     'cuts.label':'컷','stills.label':'세트와 룩','more.show':'세부 보기','more.hide':'접기',
     'pending':'준비 중','pending.img':'준비 중',
-    'spec.notice':'개인 콘셉트 필름. 제네시스와 무관.',
     'about.title':'소개',
     'about.body':'AI Film · Direction · Edit',
     'about.contact':'문의','about.copy':'복사','about.copied':'복사됨',
